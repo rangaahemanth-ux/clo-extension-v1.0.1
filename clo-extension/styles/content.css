@@ -1,0 +1,118 @@
+/* ============================================
+   CLO - Content Script Styles
+   ============================================ */
+
+.clo-try-on-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  border: none;
+  border-radius: 8px;
+  color: #0a0a0b;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 212, 170, 0.3);
+}
+
+.clo-try-on-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+
+.clo-try-on-btn.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.clo-try-on-btn:hover {
+  background: linear-gradient(135deg, #00e6b8 0%, #00d4aa 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 212, 170, 0.4);
+}
+
+.clo-try-on-btn:active {
+  transform: translateY(0);
+}
+
+/* Alternative dark theme button */
+.clo-try-on-btn.dark {
+  background: rgba(0, 0, 0, 0.85);
+  color: #00d4aa;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 212, 170, 0.3);
+}
+
+.clo-try-on-btn.dark:hover {
+  background: rgba(0, 0, 0, 0.95);
+  border-color: rgba(0, 212, 170, 0.5);
+}
+
+/* Floating indicator when processing */
+.clo-processing-indicator {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(10, 10, 11, 0.95);
+  border: 1px solid rgba(0, 212, 170, 0.3);
+  border-radius: 12px;
+  color: #fafafa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  z-index: 99999;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  animation: slideInUp 0.3s ease;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.clo-processing-indicator .spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(0, 212, 170, 0.3);
+  border-top-color: #00d4aa;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Highlight effect on detected images */
+.clo-detected-image {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.2s ease;
+}
+
+.clo-detected-image:hover {
+  outline-color: rgba(0, 212, 170, 0.5);
+}

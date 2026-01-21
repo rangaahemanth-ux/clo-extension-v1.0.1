@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clo - Virtual Try-On</title>
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+    <div class="app" id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-text">clo</span>
+                <span class="logo-dot"></span>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="wishlist-btn" title="Wishlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span class="badge" id="wishlist-count">0</span>
+                </button>
+                <button class="icon-btn" id="settings-btn" title="Settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Onboarding View -->
+            <section class="view" id="onboarding-view">
+                <div class="onboarding">
+                    <div class="onboarding-hero">
+                        <div class="hero-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/>
+                            </svg>
+                        </div>
+                        <h1>Welcome to Clo</h1>
+                        <p>Try on clothes from any fashion website with your personalized avatar</p>
+                    </div>
+                    
+                    <div class="onboarding-steps">
+                        <div class="step"><div class="step-num">1</div><div class="step-content"><h3>Create Your Avatar</h3><p>Upload a photo to generate your personalized avatar</p></div></div>
+                        <div class="step"><div class="step-num">2</div><div class="step-content"><h3>Browse Any Store</h3><p>Shop on Zara, H&M, ASOS, Nike, or any fashion site</p></div></div>
+                        <div class="step"><div class="step-num">3</div><div class="step-content"><h3>Try On Instantly</h3><p>Click the Clo button to see items on your avatar</p></div></div>
+                    </div>
+                    
+                    <button class="primary-btn" id="start-setup-btn">Create My Avatar</button>
+                </div>
+            </section>
+            
+            <!-- Setup View -->
+            <section class="view hidden" id="setup-view">
+                <div class="setup-container">
+                    <div class="setup-header">
+                        <button class="back-btn" id="back-to-onboarding">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        </button>
+                        <h2>Create Your Avatar</h2>
+                    </div>
+                    
+                    <div class="setup-section">
+                        <label class="section-label">Upload Full-Body Photo</label>
+                        <div class="upload-zone" id="upload-zone">
+                            <div class="upload-content" id="upload-content">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                <span>Drop photo or click to browse</span>
+                            </div>
+                            <img class="upload-preview" id="upload-preview" alt="Preview">
+                        </div>
+                        <div class="upload-options">
+                            <button class="secondary-btn" id="camera-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                Use Camera
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="setup-section">
+                        <label class="section-label">Your Details</label>
+                        <div class="input-group">
+                            <label class="input-label">Height</label>
+                            <div class="input-row">
+                                <input type="number" class="input-field" id="height-input" placeholder="170" min="100" max="250">
+                                <select class="select-field" id="unit-select"><option value="cm">cm</option><option value="ft">ft</option></select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Body Type</label>
+                            <div class="gender-buttons">
+                                <button class="gender-btn active" data-gender="male" id="gender-male">Male</button>
+                                <button class="gender-btn" data-gender="female" id="gender-female">Female</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="primary-btn" id="generate-avatar-btn" disabled>Generate Avatar</button>
+                </div>
+            </section>
+            
+            <!-- Try-On View -->
+            <section class="view hidden" id="tryon-view">
+                <div class="avatar-section">
+                    <canvas id="avatar-canvas" width="300" height="320"></canvas>
+                    <div class="avatar-controls">
+                        <button class="control-btn" id="rotate-left-btn" title="Rotate Left">◀</button>
+                        <button class="control-btn" id="front-btn" title="Front">■</button>
+                        <button class="control-btn" id="rotate-right-btn" title="Rotate Right">▶</button>
+                        <button class="control-btn" id="edit-avatar-btn" title="Edit">✎</button>
+                    </div>
+                    <div class="measurements-badge"><span class="badge-label">Size</span><span class="badge-value" id="size-recommendation">M</span></div>
+                </div>
+                
+                <div class="garment-panel">
+                    <div class="garment-empty" id="garment-empty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/></svg>
+                        <p>Browse a fashion site and click <strong>Try On</strong></p>
+                    </div>
+                    <div class="garment-info hidden" id="garment-info">
+                        <img class="garment-image" id="garment-image" alt="Product">
+                        <div class="garment-details">
+                            <h3 class="garment-title" id="garment-title">Product</h3>
+                            <p class="garment-price" id="garment-price">$0</p>
+                            <div class="garment-fit"><span class="fit-label">Fit:</span><span class="fit-value" id="fit-value">Perfect</span></div>
+                        </div>
+                        <div class="garment-actions">
+                            <button class="action-btn" id="add-wishlist-btn">♡</button>
+                            <button class="action-btn primary" id="view-product-btn">↗</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Wishlist View -->
+            <section class="view hidden" id="wishlist-view">
+                <div class="wishlist-header">
+                    <button class="back-btn" id="back-from-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+                    <h2>My Wishlist</h2>
+                </div>
+                <div class="wishlist-content">
+                    <div class="wishlist-empty" id="wishlist-empty"><p>Your wishlist is empty</p></div>
+                    <div class="wishlist-items" id="wishlist-items"></div>
+                </div>
+            </section>
+            
+            <!-- Settings View -->
+            <section class="view hidden" id="settings-view">
+                <div class="settings-header">
+                    <button class="back-btn" id="back-from-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+                    <h2>Settings</h2>
+                </div>
+                <div class="settings-content">
+                    <div class="settings-section"><h3>Avatar</h3><button class="settings-btn" id="recreate-avatar-btn">Recreate Avatar</button></div>
+                    <div class="settings-section">
+                        <h3>Measurements</h3>
+                        <div class="measurements-display">
+                            <div class="measurement-row"><span>Height</span><span id="setting-height">--</span></div>
+                            <div class="measurement-row"><span>Shoulders</span><span id="setting-shoulders">--</span></div>
+                            <div class="measurement-row"><span>Chest</span><span id="setting-chest">--</span></div>
+                            <div class="measurement-row"><span>Waist</span><span id="setting-waist">--</span></div>
+                            <div class="measurement-row"><span>Hips</span><span id="setting-hips">--</span></div>
+                        </div>
+                    </div>
+                    <div class="settings-section"><button class="settings-btn danger" id="clear-data-btn">Clear All Data</button></div>
+                    <div class="settings-footer"><p>Clo v1.0.1</p></div>
+                </div>
+            </section>
+        </main>
+        
+        <div class="loading-overlay" id="loading-overlay"><div class="loader"></div><p id="loading-text">Processing...</p></div>
+        
+        <div class="modal" id="camera-modal">
+            <div class="modal-content">
+                <div class="modal-header"><h3>Take a Photo</h3><button class="modal-close" id="close-camera">✕</button></div>
+                <video id="camera-video" autoplay playsinline></video>
+                <button class="primary-btn" id="capture-btn">Capture</button>
+            </div>
+        </div>
+    </div>
+    
+    <input type="file" id="file-input" accept="image/*" hidden>
+    <canvas id="hidden-canvas" hidden></canvas>
+    
+    <script src="sidepanel-app.js"></script>
+</body>
+</html>
